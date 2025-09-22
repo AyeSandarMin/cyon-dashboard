@@ -14,9 +14,20 @@ import { Wallet, BarChart3, Plus, TrendingUp } from "lucide-react";
 import { useCyonStore } from "@/lib/stores/cyon-store";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import { AuthModal } from "@/components/auth/auth-modal";
+import { useState } from "react";
 
 export default function HomePage() {
-  const { holdings, dashboardName, addHolding } = useCyonStore();
+  const [showSignInModal, setShowSignInModal] = useState(false);
+  const { holdings, addHolding } = useCyonStore();
+
+  const handleSignInClick = () => {
+    setShowSignInModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setShowSignInModal(false);
+  };
 
   const addSampleHolding = () => {
     addHolding({
@@ -30,8 +41,9 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-      <div className="container mx-auto px-4 py-16">
-        <Header />
+      <div className="container mx-auto px-4 py-4">
+        <Header onSignInClick={handleSignInClick}/>
+        <AuthModal isOpen={showSignInModal} onClose={handleCloseModal} />
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
           <Card className="bg-white/10 border-white/20 backdrop-blur">

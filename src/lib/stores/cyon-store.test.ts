@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react'
-import { useCyonStore } from '../cyon-store'
+import { useCyonStore } from './cyon-store'
 
 const localStorageMock = {
   getItem: jest.fn(),
